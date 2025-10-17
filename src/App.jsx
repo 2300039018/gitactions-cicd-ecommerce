@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import Login from './components/Login';
 import Signup from './components/Signup';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, BrowserRouter } from 'react-router-dom';
 import HomePage from './components/HomePage';
 import AboutUs from './components/AboutUs';
 import Computers from './components/Computers';
@@ -22,7 +22,9 @@ function App() {
   
   return (
     <>
+    <BrowserRouter basename="/gitactions-cid-ecommerce">
     <Router>
+      
       <Routes>
         <Route path="/" element={<HomePage />}>
           <Route index element={<AboutUs />} />
@@ -41,6 +43,7 @@ function App() {
         </Route>
       </Routes>
     </Router>
+    </BrowserRouter>
     </>
   )
 }
